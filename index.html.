@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaskNova</title>
+<style>
+body{font-family:Arial;background:#f5f6fa;color:#202938;margin:0;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold;color:#315efb}
+.card{background:white;padding:20px;border-radius:14px;margin:15px 0}
+.balance{font-size:32px;color:#13865c;font-weight:bold}
+button{background:#315efb;color:white;border:0;padding:11px 16px;border-radius:8px}
+.task{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding:15px 0;gap:10px}
+small{color:#777}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">TaskNova</div>
+<div>🌐 Worldwide</div>
+</header>
+
+<h2>Welcome to TaskNova!</h2>
+<p>Complete small tasks and earn rewards.</p>
+
+<div class="card">
+<small>Your available balance</small>
+<div class="balance" id="balance">$0.00</div>
+<p id="count">0 tasks completed</p>
+</div>
+
+<div class="card">
+<h3>Available Tasks</h3>
+<div id="tasks"></div>
+</div>
+
+<div class="card">
+<h3>Withdrawals</h3>
+<p>Minimum withdrawal: $5</p>
+<button onclick="alert('Payment system coming soon!')">
+Request withdrawal
+</button>
+</div>
+
+<script>
+let balance=0;
+let completed=[];
+let tasks=[
+["Complete a survey",0.35],
+["Simple research task",0.20],
+["Website feedback",0.25],
+["General knowledge quiz",0.15],
+["Data entry task",0.20]
+];
+
+function render(){
+document.getElementById("balance").textContent="$"+balance.toFixed(2);
+document.getElementById("count").textContent=completed.length+" tasks completed";
+document.getElementById("tasks").innerHTML="";
+tasks.forEach((t,i)=>{
+let done=completed.includes(i);
+document.getElementById("tasks").innerHTML+=`
+<div class="task">
+<div>${t[0]}<br><small>$${t[1].toFixed(2)} reward</small></div>
+<button ${done?"disabled":""} onclick="earn(${i})">
+${done?"Done":"Start"}
+</button>
+</div>`;
+});
+}
+function earn(i){
+if(completed.includes(i))return;
+completed.push(i);
+balance+=tasks[i][1];
+render();
+}
+render();
+</script>
+</body>
+</html>
